@@ -1,0 +1,137 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Grid3X3, X, Globe, Sun } from "lucide-react";
+
+type NavItem = { key: string; label: string; number: string; href?: string; scrollId?: string };
+
+export function Navbar() {
+  const [open, setOpen] = useState(false);
+
+  const items: NavItem[] = useMemo(
+    () => [
+      { key: "home", number: "01", label: "HOME", scrollId: "home" },
+      { key: "work", number: "02", label: "WORK", scrollId: "projects" },
+      { key: "about", number: "03", label: "ABOUT", scrollId: "about" },
+      { key: "contact", number: "04", label: "CONTACT", scrollId: "contact" },
+    ],
+    []
+  );
+
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  function scrollTo(id?: string) {
+    setOpen(false);
+    if (!id) return;
+
+    if (id === "home") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  return (
+    <>
+      <header className="sticky top-0 z-40 border-b border-white/10 bg-black/20 backdrop-blur">
+        <div className="mx-auto flex w-full max-w-5xl items-center justify-between px-6 py-4">
+          <div className="flex items-center gap-3">
+            <div className="grid h-9 w-9 place-items-center rounded-full border border-white/15 bg-white/5 text-sm font-semibold">
+              V
+            </div>
+            <span className="text-sm text-neutral-200/90">vinicius / software dev</span>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <button
+              className="rounded-xl border border-white/10 bg-white/5 p-2 text-neutral-200 hover:bg-white/10"
+              aria-label="Language"
+              type="button"
+            >
+              <Globe size={18} />
+            </button>
+            <button
+              className="rounded-xl border border-white/10 bg-white/5 p-2 text-neutral-200 hover:bg-white/10"
+              aria-label="Theme"
+              type="button"
+            >
+              <Sun size={18} />
+            </button>
+            <button
+              className="rounded-xl border border-white/10 bg-white/5 p-2 text-neutral-200 hover:bg-white/10"
+              aria-label="Menu"
+              onClick={() => setOpen(true)}
+              type="button"
+            >
+              <Grid3X3 size={18} />
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+          >
+            <div className="mx-auto h-full w-full max-w-5xl px-6 py-6">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <div className="grid h-9 w-9 place-items-center rounded-full border border-white/15 bg-white/5 text-sm font-semibold">
+                    V
+                  </div>
+                  <span className="text-sm text-neutral-200/90">menu</span>
+                </div>
+
+                <button
+                  className="rounded-xl border border-white/10 bg-white/5 p-2 text-neutral-200 hover:bg-white/10"
+                  aria-label="Close menu"
+                  onClick={() => setOpen(false)}
+                  type="button"
+                >
+                  <X size={18} />
+                </button>
+              </div>
+
+              <div className="mt-14">
+                {items.map((it) => (
+                  <button
+                    key={it.key}
+                    onClick={() => scrollTo(it.scrollId)}
+                    className="group flex w-full items-end gap-5 border-b border-white/10 py-6 text-left"
+                    type="button"
+                  >
+                    <span className="w-10 text-sm text-neutral-400">{it.number}</span>
+                    <span className="text-5xl font-semibold tracking-tight text-white group-hover:opacity-90 sm:text-6xl">
+                      {it.label}
+                    </span>
+                  </button>
+                ))}
+
+                <div className="mt-10 flex gap-6 text-sm text-neutral-300">
+                  <a className="hover:text-white" href="https://github.com" target="_blank" rel="noopener noreferrer">
+                    ↗ github
+                  </a>
+                  <a className="hover:text-white" href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
+                    ↗ linkedin
+                  </a>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+}

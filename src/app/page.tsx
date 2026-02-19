@@ -14,6 +14,17 @@ export default function Home() {
       >
         {/* cards */}
       </Section>
+      <Section
+        id="about"
+        title="Sobre"
+        subtitle="Um pouco do meu caminho e do porquê estou voltando forte para dev."
+      >
+        <div className="rounded-2xl border border-white/10 bg-white/5 p-6 text-neutral-300">
+          <p>
+            {`Sou ${profile.role}. Estou migrando de QA de volta para desenvolvimento, trazendo comigo uma mentalidade forte de qualidade, automação e entrega.`}
+          </p>
+        </div>
+      </Section>
 
       <Section id="contact" title="Contato" subtitle="Vamos conversar?">
         <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
