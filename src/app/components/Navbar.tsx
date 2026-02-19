@@ -3,8 +3,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Grid3X3, X, Globe, Sun } from "lucide-react";
+import { profile } from "../data/profile";
 
-type NavItem = { key: string; label: string; number: string; href?: string; scrollId?: string };
+type NavItem = { key: string; label: string; number: string; scrollId?: string };
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
@@ -19,11 +20,21 @@ export function Navbar() {
     []
   );
 
+  // trava scroll do body quando menu abre
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
+  }, [open]);
+
+  // ESC fecha
+  useEffect(() => {
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") setOpen(false);
+    }
+    if (open) window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
   function scrollTo(id?: string) {
@@ -38,6 +49,25 @@ export function Navbar() {
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   }
+
+  // Framer: animação em cascata
+  const container = {
+    hidden: { opacity: 0 },
+    show: {
+      opacity: 1,
+      transition: { staggerChildren: 0.08, delayChildren: 0.08 },
+    },
+    exit: {
+      opacity: 0,
+      transition: { staggerChildren: 0.05, staggerDirection: -1 },
+    },
+  };
+
+  const item = {
+    hidden: { opacity: 0, y: 10 },
+    show: { opacity: 1, y: 0, transition: { duration: 0.35 } },
+    exit: { opacity: 0, y: 6, transition: { duration: 0.2 } },
+  };
 
   return (
     <>
@@ -84,8 +114,12 @@ export function Navbar() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            onClick={() => setOpen(false)} // clique fora fecha
           >
-            <div className="mx-auto h-full w-full max-w-5xl px-6 py-6">
+            <div
+              className="mx-auto h-full w-full max-w-5xl px-6 py-6"
+              onClick={(e) => e.stopPropagation()} // evita fechar ao clicar dentro
+            >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <div className="grid h-9 w-9 place-items-center rounded-full border border-white/15 bg-white/5 text-sm font-semibold">
@@ -104,30 +138,52 @@ export function Navbar() {
                 </button>
               </div>
 
-              <div className="mt-14">
+              <motion.div
+                className="mt-14"
+                variants={container}
+                initial="hidden"
+                animate="show"
+                exit="exit"
+              >
                 {items.map((it) => (
-                  <button
+                  <motion.button
+                    variants={item}
                     key={it.key}
                     onClick={() => scrollTo(it.scrollId)}
                     className="group flex w-full items-end gap-5 border-b border-white/10 py-6 text-left"
                     type="button"
                   >
-                    <span className="w-10 text-sm text-neutral-400">{it.number}</span>
-                    <span className="text-5xl font-semibold tracking-tight text-white group-hover:opacity-90 sm:text-6xl">
+                    <span className="w-10 text-sm text-neutral-500">{it.number}</span>
+
+                    <span className="text-5xl font-semibold tracking-tight text-white/90 group-hover:text-white sm:text-6xl">
                       {it.label}
                     </span>
-                  </button>
+
+                    <span className="ml-auto hidden text-sm text-neutral-500 group-hover:text-neutral-300 sm:block">
+                      ↵ enter
+                    </span>
+                  </motion.button>
                 ))}
 
-                <div className="mt-10 flex gap-6 text-sm text-neutral-300">
-                  <a className="hover:text-white" href="https://github.com" target="_blank" rel="noopener noreferrer">
+                <motion.div variants={item} className="mt-10 flex gap-6 text-sm text-neutral-300">
+                  <a
+                    className="hover:text-white"
+                    href={profile.links.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
                     ↗ github
                   </a>
-                  <a className="hover:text-white" href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
+                  <a
+                    className="hover:text-white"
+                    href={profile.links.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
                     ↗ linkedin
                   </a>
-                </div>
-              </div>
+                </motion.div>
+              </motion.div>
             </div>
           </motion.div>
         )}
