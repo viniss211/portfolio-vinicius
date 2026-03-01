@@ -14,8 +14,10 @@ export function Hero() {
         >
           <h1 className="glow uppercase leading-[0.92] tracking-tight">
             <span className="text-outline block text-5xl sm:text-6xl">HEY, I&apos;M</span>
-            <span className="block text-6xl font-semibold text-white sm:text-7xl">
-              {profile.name.split(" ")[0]}
+            <span className="block text-6xl font-semibold sm:text-7xl">
+              <span className="bg-gradient-to-r from-emerald-400 via-white/95 to-sky-400 bg-clip-text text-transparent">
+                {profile.name.split(" ")[0].toUpperCase()}
+              </span>
             </span>
             <span className="text-outline block text-4xl sm:text-5xl">SOFTWARE DEVELOPER</span>
           </h1>
@@ -25,10 +27,25 @@ export function Hero() {
           </p>
 
           <div className="mt-10 flex flex-wrap gap-6 text-sm text-neutral-200">
-            <a className="hover:text-white" href="#projects">
+            <a
+              href="#projects"
+              className="relative hover:text-white
+      after:content-[''] after:absolute after:left-0 after:-bottom-1.5 after:h-[2px] after:w-full after:rounded-full
+      after:bg-gradient-to-r after:from-emerald-400 after:to-sky-400
+      after:opacity-70 after:scale-x-50 after:origin-left after:transition after:duration-200
+      hover:after:opacity-100 hover:after:scale-x-100"
+            >
               → see my projects
             </a>
-            <a className="hover:text-white" href="#about">
+
+            <a
+              href="#about"
+              className="relative hover:text-white
+      after:content-[''] after:absolute after:left-0 after:-bottom-1.5 after:h-[2px] after:w-full after:rounded-full
+      after:bg-gradient-to-r after:from-emerald-400 after:to-sky-400
+      after:opacity-70 after:scale-x-50 after:origin-left after:transition after:duration-200
+      hover:after:opacity-100 hover:after:scale-x-100"
+            >
               → more about me
             </a>
           </div>
