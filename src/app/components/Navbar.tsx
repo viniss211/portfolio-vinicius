@@ -20,6 +20,15 @@ export function Navbar() {
         []
     );
 
+    const [scrolled, setScrolled] = useState(false);
+
+    useEffect(() => {
+        const onScroll = () => setScrolled(window.scrollY > 8);
+        onScroll(); // já seta ao carregar
+        window.addEventListener("scroll", onScroll, { passive: true });
+        return () => window.removeEventListener("scroll", onScroll);
+    }, []);
+
     // trava scroll do body quando menu abre
     useEffect(() => {
         document.body.style.overflow = open ? "hidden" : "";
@@ -72,27 +81,37 @@ export function Navbar() {
     return (
         <>
             <header className="sticky top-0 z-40">
-                <div className="border-b border-white/10 bg-black/20 backdrop-blur">
+                <div
+                    className={[
+                        "transition-all duration-300",
+                        scrolled
+                            ? "border-b border-white/15 bg-black/40 backdrop-blur-md shadow-[0_10px_30px_rgba(0,0,0,0.35)]"
+                            : "border-b border-white/10 bg-black/20 backdrop-blur",
+                    ].join(" ")}
+                >
                     <div className="mx-auto flex w-full max-w-5xl items-center justify-between px-6 py-3">
-                        {/* Brand */}
-                        <div className="flex items-center gap-3">
+                        {/* Brand (clicável -> topo) */}
+                        <button
+                            type="button"
+                            onClick={() => scrollTo("home")}
+                            className="flex items-center gap-3 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/20"
+                            aria-label="Voltar ao topo"
+                        >
                             <div className="relative grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-white/5 text-sm font-semibold">
                                 V
                                 <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full bg-emerald-400 ring-4 ring-black/40" />
                             </div>
 
-                            <div className="leading-tight">
+                            <div className="leading-tight text-left">
                                 <div className="text-sm text-neutral-200/90">vinicius</div>
                                 <div className="text-xs text-neutral-500">software dev</div>
                             </div>
-                        </div>
+                        </button>
 
                         {/* Controls */}
                         <div className="flex items-center gap-2">
-                            {/* Idioma estilo referência (FR/PT) */}
                             <TextPillButton label="PT" onClick={() => { }} />
 
-                            {/* Menu */}
                             <IconButton
                                 ariaLabel="Menu"
                                 onClick={() => setOpen(true)}
@@ -237,45 +256,45 @@ export function Navbar() {
 
 }
 function IconButton({
-  children,
-  ariaLabel,
-  onClick,
-  ariaExpanded,
+    children,
+    ariaLabel,
+    onClick,
+    ariaExpanded,
 }: {
-  children: React.ReactNode;
-  ariaLabel: string;
-  onClick: () => void;
-  ariaExpanded?: boolean;
+    children: React.ReactNode;
+    ariaLabel: string;
+    onClick: () => void;
+    ariaExpanded?: boolean;
 }) {
-  return (
-    <button
-      className="grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-white/5 text-neutral-200 transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/20"
-      aria-label={ariaLabel}
-      aria-expanded={ariaExpanded}
-      type="button"
-      onClick={onClick}
-    >
-      {children}
-    </button>
-  );
+    return (
+        <button
+            className="grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-white/5 text-neutral-200 transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/20"
+            aria-label={ariaLabel}
+            aria-expanded={ariaExpanded}
+            type="button"
+            onClick={onClick}
+        >
+            {children}
+        </button>
+    );
 }
 
 function TextPillButton({
-  label,
-  onClick,
+    label,
+    onClick,
 }: {
-  label: string;
-  onClick: () => void;
+    label: string;
+    onClick: () => void;
 }) {
-  return (
-    <button
-      className="hidden h-10 items-center rounded-xl border border-white/10 bg-white/5 px-3 text-sm text-neutral-200 transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/20 sm:inline-flex"
-      type="button"
-      onClick={onClick}
-      aria-label="Language"
-      title="Language"
-    >
-      {label}
-    </button>
-  );
+    return (
+        <button
+            className="hidden h-10 items-center rounded-xl border border-white/10 bg-white/5 px-3 text-sm text-neutral-200 transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/20 sm:inline-flex"
+            type="button"
+            onClick={onClick}
+            aria-label="Language"
+            title="Language"
+        >
+            {label}
+        </button>
+    );
 }
