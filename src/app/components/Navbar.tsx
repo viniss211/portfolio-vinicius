@@ -103,7 +103,11 @@ export function Navbar() {
                             </div>
 
                             <div className="leading-tight text-left">
-                                <div className="text-sm text-neutral-200/90">vinicius</div>
+                                <div className="text-sm">
+                                    <span className="bg-gradient-to-r from-emerald-300 via-white/90 to-sky-300 bg-clip-text text-transparent">
+                                        vinicius
+                                    </span>
+                                </div>
                                 <div className="text-xs text-neutral-500">software dev</div>
                             </div>
                         </button>
